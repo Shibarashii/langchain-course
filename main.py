@@ -3,31 +3,20 @@ from langchain.agents import create_agent
 from langchain.messages import HumanMessage
 from langchain.tools import tool
 from langchain_openai import ChatOpenAI
+from langchain_tavily import TavilySearch
 
 load_dotenv()
 
 
-@tool
-def search(query: str) -> str:
-    """
-    Searches the web based on the query
-
-    Args:
-        query: The search terms to look up
-    """
-    print("Using `search` tool...")
-    print(f"Searching for: {query}")
-    return "Tokyo, Japan — current conditions (updated 10 min ago): Sunny, 18°C, humidity 45%."
-
-
 llm = ChatOpenAI(model="gpt-6-luna", reasoning_effort="low")
-tools = [search]
+tools = [TavilySearch()]
 agent = create_agent(model=llm, tools=tools)
 
 
 def main():
-    print("Hello from langchain-course!")
-    result = agent.invoke({"messages":[HumanMessage(content="What is the weather in Tokyo?")]})
+    result = agent.invoke(
+        {"messages": [HumanMessage(content="Search for entry level AI Engineer jobs in LinkedIn in the Philippines")]}
+    )
     print(result["messages"][-1].content[0]["text"])
 
 
