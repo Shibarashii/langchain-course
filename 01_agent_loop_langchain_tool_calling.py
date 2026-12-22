@@ -1,14 +1,15 @@
-from langsmith import traceable
 from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
-from langchain.tools import tool
 from langchain.messages import HumanMessage, SystemMessage, ToolMessage
-import json
+from langchain.tools import tool
+from langsmith import traceable
 
 load_dotenv()
 
 MAX_ITERATIONS = 10
-MODEL = "qwen3.5:9b"
+PROVIDER = "openai"
+# MODEL = "qwen3.5:9b"
+MODEL = "gpt-6-luna"
 
 
 # --- Tools (LangChain @tool decorator) ---
@@ -40,7 +41,7 @@ def run_agent(question: str):
     tools = [get_product_price, apply_discount]
     tools_dict = {t.name: t for t in tools}
 
-    llm = init_chat_model(f"ollama:{MODEL}", temperature=0)
+    llm = init_chat_model(f"{PROVIDER}:{MODEL}")
     llm_with_tools = llm.bind_tools(tools)
 
     print(f"Question: {question}")
@@ -63,7 +64,7 @@ def run_agent(question: str):
         tool_calls = ai_message.tool_calls
 
         if not tool_calls:
-            print(f"\nFinal Anser: {ai_message.content}")
+            print(f"\nFinal Answer: {ai_message.text}")
             return ai_message.content
 
         tool_call = tool_calls[0]

@@ -685,6 +685,7 @@ dependencies = [
     { name = "langchain-ollama" },
     { name = "langchain-openai" },
     { name = "langchain-tavily" },
+    { name = "openai" },
     { name = "python-dotenv" },
 ]
 
@@ -694,6 +695,7 @@ requires-dist = [
     { name = "langchain-ollama", specifier = ">=1.2.0" },
     { name = "langchain-openai", specifier = ">=1.8.11" },
     { name = "langchain-tavily", specifier = ">=0.2.18" },
+    { name = "openai", specifier = ">=3.72.0" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
 ]
 
