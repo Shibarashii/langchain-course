@@ -1,9 +1,10 @@
+import json
+
 from dotenv import load_dotenv
 from langsmith import traceable
 from langsmith.wrappers import wrap_openai
 from openai import OpenAI
-from openai.types.responses import ToolParam, ResponseInputParam
-import json
+from openai.types.responses import ResponseInputParam, ToolParam
 
 load_dotenv()
 
